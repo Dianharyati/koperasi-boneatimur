@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koperasi Desa Merah Putih Bonea Timur - Ekonomi Mandiri</title>
+    
+    <!-- Google Fonts untuk tampilan modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES (PENGATURAN WARNA) --- */
+        :root {
+            --primary-red: #D32F2F;      /* Merah Bendera */
+            --dark-red: #B71C1C;         /* Merah Gelap untuk Hover */
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --whatsapp-green: #25D366;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* --- RESET & BASIC STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: var(--primary-red);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffcccc;
+        }
+
+        /* Hamburger Menu (Mobile) */
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1200x600/222/white?text=Koperasi+Desa+Merah+Putih');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-red);
+            color: var(--white);
+            border: 2px solid var(--primary-red);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            margin-left: 10px;
+        }
+
+        .btn:hover { transform: translateY(-3px); }
+        .btn-primary:hover { background-color: var(--dark-red); border-color: var(--dark-red); }
+        .btn-outline:hover { background-color: var(--white); color: var(--primary-red); }
+
+        /* --- SECTIONS GENERAL --- */
+        .section {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+        }
+
+        /* --- ABOUT (Profil) --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .about-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-top: 4px solid var(--primary-red);
+        }
+
+        .about-card i {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+        }
+
+        /* --- PRODUCT CATALOG --- */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid #ddd;
+            background: var(--white);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-red);
+            color: var(--white);
+            border-color: var(--primary-red);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            height: 200px;
+            background-color: #ddd;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .product-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin: 5px 0;
+            font-weight: 600;
+        }
+
+        .product-price {
+            color: var(--primary-red);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: var(--white);
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: auto; /* Push to bottom */
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #1ebc57;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #222;
+            color: #ddd;
+            padding: 3rem 5% 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h3 { color: var(--white); margin-bottom: 1rem; border-left: 3px solid var(--primary-red); padding-left: 10px;}
+        .footer-col p { font-size: 0.9rem; margin-bottom: 10px; }
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #444;
+            padding-top: 1rem;
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary-red);
+                padding: 1rem 0;
+            }
+            
+            .nav-links.active { display: flex; }
+            .nav-links li { text-align: center; padding: 10px; }
+            .hamburger { display: block; }
+            
+            .hero h1 { font-size: 1.8rem; }
+            .hero p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-handshake"></i> Koperasi Bonea Timur
+            </div>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tentang">Tentang Kami</a></li>
+                <li><a href="#produk">Produk</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="beranda">
+        <h1>Koperasi Desa Merah Putih<br>Bonea Timur</h1>
+        <p>Wadah kolaborasi warga Desa Bonea Timur untuk meningkatkan kesejahteraan, menyediakan kebutuhan pokok, serta memajukan potensi komoditi lokal.</p>
+        <div>
+            <a href="#produk" class="btn btn-primary">Lihat Katalog</a>
+            <a href="#kontak" class="btn btn-outline">Hubungi Kami</a>
+        </div>
+    </section>
+
+    <!-- TENTANG KAMI -->
+    <section class="section" id="tentang">
+        <div class="section-title">
+            <h2>Mengapa Memilih Kami?</h2>
+            <p>Komitmen kami untuk transparansi dan kesejahteraan anggota.</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card">
+                <i class="fas fa-users"></i>
+                <h3>Berbasis Komunitas</h3>
+                <p>Mengutamakan produk lokal dan pemberdayaan UMKM warga desa untuk tumbuh bersama.</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <h3>Transparan</h3>
+                <p>Pengelolaan dana yang terbuka melalui Rapat Anggota Tahunan (RAT) yang akuntabel.</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>Bagi Hasil Adil</h3>
+                <p>Sisa Hasil Usaha (SHU) dibagikan secara proporsional sesuai jasa masing-masing anggota.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUK (KATALOG) -->
+    <section class="section" id="produk">
+        <div class="section-title">
+            <h2>Unit Usaha & Produk</h2>
+            <p>Dukung ekonomi warga dengan membeli produk asli Desa. Kualitas terjamin.</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterProduk('semua')">Semua</button>
+            <button class="filter-btn" onclick="filterProduk('sembako')">Sembako</button>
+            <button class="filter-btn" onclick="filterProduk('komoditi')">Komoditi</button>
+            <button class="filter-btn" onclick="filterProduk('pupuk')">Pupuk</button>
+            <button class="filter-btn" onclick="filterProduk('klinik')">Klinik & Apotik</button>
+            <button class="filter-btn" onclick="filterProduk('logistik')">Logistik & Gudang</button>
+        </div>
+
+        <!-- Product Grid (Diisi oleh JavaScript) -->
+        <div class="product-grid" id="product-container">
+            <!-- Produk akan muncul di sini -->
+        </div>
+    </section>
+
+    <!-- KONTAK & FOOTER -->
+    <footer id="kontak">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Koperasi Merah Putih</h3>
+                <p>Pilar ekonomi kerakyatan Desa Bonea Timur, melayani dengan hati untuk kemandirian warga.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Kontak Kami</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Dusun Lembang Bau, Desa Bonea Timur</p>
+                <p><i class="fas fa-phone"></i> +62 812-3456-7890</p>
+                <p><i class="fas fa-envelope"></i> admin@kopdesboneatimur.id</p>
+            </div>
+            <div class="footer-col">
+                <h3>Jam Operasional</h3>
+                <p>Senin - Jumat: 08.00 - 16.00 WIB</p>
+                <p>Sabtu: 08.00 - 12.00 WIB</p>
+                <p>Minggu: Libur</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Koperasi Desa Merah Putih. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. DATA PRODUK (DATABASE)
+        // Tambahkan produk baru di dalam kurung siku [] ini
+        const produkData = [
+            {
+                id: 1,
+                kategori: 'komoditi',
+                nama: "Cengkeh Kering Pilihan",
+                harga: "Sesuai Harga Pasar",
+                deskripsi: "Cengkeh berkualitas tinggi hasil panen petani Bonea Timur. Dijemur hingga kering sempurna.",
+                gambar: "https://placehold.co/400x300/e8f5e9/2e7d32?text=Cengkeh"
+            },
+            {
+                id: 2,
+                kategori: 'komoditi',
+                nama: "Biji Pala & Fuli",
+                harga: "Sesuai Harga Pasar",
+                deskripsi: "Biji pala utuh dan fuli pilihan, kaya minyak atsiri yang menjadi primadona rempah nusantara.",
+                gambar: "https://placehold.co/400x300/efebe9/5d4037?text=Biji+Pala"
+            },
+            {
+                id: 3,
+                kategori: 'komoditi',
+                nama: "Kelapa Butir & Kopra",
+                harga: "Hubungi Pengurus",
+                deskripsi: "Kelapa butir segar dan kopra berkualitas tinggi dari pesisir dan perkebunan warga desa.",
+                gambar: "https://placehold.co/400x300/fff3e0/e65100?text=Kelapa+Kopra"
+            },
+            {
+                id: 4,
+                kategori: 'komoditi',
+                nama: "Bunga Telang Kering",
+                harga: "Rp 15.000 / pack",
+                deskripsi: "Bunga telang kaya antioksidan, dipetik segar lalu dikeringkan untuk bahan minuman teh herbal.",
+                gambar: "https://placehold.co/400x300/ede7f6/4527a0?text=Bunga+Telang"
+            },
+            {
+                id: 5,
+                kategori: 'komoditi',
+                nama: "Kacang Kenari",
+                harga: "Rp 45.000 / kg",
+                deskripsi: "Kacang kenari gurih bernutrisi tinggi, cocok untuk bahan baku kue tradisional maupun camilan.",
+                gambar: "https://placehold.co/400x300/fff8e1/f57f17?text=Kacang+Kenari"
+            },
+            {
+                id: 6,
+                kategori: 'sembako',
+                nama: "Gerai Sembako Desa",
+                harga: "Harga Spesial",
+                deskripsi: "Menyediakan beras, minyak goreng, gula, dan aneka kebutuhan dapur pokok warga sehari-hari.",
+                gambar: "https://placehold.co/400x300/ffebee/c62828?text=Gerai+Sembako"
+            },
+            {
+                id: 7,
+                kategori: 'pupuk',
+                nama: "Saprotan & Pupuk",
+                harga: "Harga Anggota",
+                deskripsi: "Tersedia ragam pupuk organik maupun kimia untuk menunjang produktivitas kebun dan pertanian.",
+                gambar: "https://placehold.co/400x300/e8f5e9/1b5e20?text=Pupuk+Tani"
+            },
+            {
+                id: 8,
+                kategori: 'klinik',
+                nama: "Layanan Klinik & Apotik",
+                harga: "Sesuai HET",
+                deskripsi: "Klinik desa menyediakan layanan cek kesehatan ringan, vitamin, dan ragam obat-obatan P3K.",
+                gambar: "https://placehold.co/400x300/e3f2fd/1565c0?text=Klinik+Apotik"
+            },
+            {
+                id: 9,
+                kategori: 'logistik',
+                nama: "Sewa Gudang & Angkutan",
+                harga: "Mulai Rp 50.000",
+                deskripsi: "Layanan armada logistik untuk angkut hasil bumi dan penyewaan ruang pergudangan transit.",
+                gambar: "https://placehold.co/400x300/eceff1/455a64?text=Logistik+Gudang"
+            }
+        ];
+
+        // KONFIGURASI NOMOR WA ADMIN
+        const nomorWA = "6281234567890"; // Ganti dengan nomor asli (tanpa 0 atau +)
+
+        // 2. FUNGSI RENDER PRODUK
+        const container = document.getElementById('product-container');
+
+        function renderProduk(data) {
+            container.innerHTML = ""; // Bersihkan isi container
+            
+            data.forEach(item => {
+                // Buat Pesan WA Otomatis
+                const pesan = `Halo Admin Koperasi, saya tertarik dengan produk *${item.nama}*. Apakah stok masih ada?`;
+                const linkWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+                
+                // Buat HTML Card
+                const cardHTML = `
+                    <div class="product-card">
+                        <img src="${item.gambar}" alt="${item.nama}" class="product-img">
+                        <div class="product-body">
+                            <span class="product-category">${item.kategori.replace('-', ' ')}</span>
+                            <h3 class="product-title">${item.nama}</h3>
+                            <div class="product-price">${item.harga}</div>
+                            <p class="product-desc">${item.deskripsi}</p>
+                            <a href="${linkWA}" target="_blank" class="btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                            </a>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHTML;
+            });
+        }
+
+        // 3. FUNGSI FILTER
+        function filterProduk(kategori) {
+            // Update tombol active
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter Data
+            if (kategori === 'semua') {
+                renderProduk(produkData);
+            } else {
+                const filtered = produkData.filter(item => item.kategori === kategori);
+                renderProduk(filtered);
+            }
+        }
+
+        // 4. MENU MOBILE
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Render awal saat halaman dimuat
+        renderProduk(produkData);
+
+    </script>
+</body>
+</html>
